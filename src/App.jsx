@@ -3,12 +3,11 @@ import { useState } from 'react';
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
 
-  const handleSearch = (event) => {
+    const handleSearch = (event) => {
     // Update the searchTerm state here
     setSearchTerm(event.target.value);
 
-    
-  };
+   };
 
   const items = ['Apple', 'Banana', 'Orange', 'Grape', 'Mango'];
 
@@ -48,7 +47,6 @@ function App() {
     </div>
   );
 }
-
 
 
 
