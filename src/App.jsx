@@ -1,49 +1,71 @@
-import { useState } from 'react'
-
-import './App.css'
-
-
-
-
+import { useState } from 'react';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [searchTerm, setSearchTerm] = useState('');
 
-  return (
-    <div>
-      <h1> Welcome to the counter App</h1>
+  const handleSearch = (event) => {
+    // Update the searchTerm state here
+    setSearchTerm(event.target.value);
 
-      <Counter title = "My Counter App"/>
+    
+  };
 
-    </div>
-  )
-}
-function Counter({title}) {
-  // you'll need to add state and props here.
-  const [count, setCount] = useState(0);
-
-  const handleIncrease = () => {
-    // This function should increase the count
-    setCount(count + 1);
-   
-  }
+  const items = ['Apple', 'Banana', 'Orange', 'Grape', 'Mango'];
 
 
-  const handleReset = () => {
-    // This function should increase the count
-    setCount(0);
+
+
   
-  }
 
+  // Filter items based on the search term
+  
+  const filteredItems = items.filter((item) =>
+    
+    item.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+
+  
   return (
     <div>
+      <h1>Search App</h1>
+      <Search searchTerm={searchTerm} onSearch={handleSearch} />
+      <p>Searching for: {searchTerm}</p>
 
-      <h2>{title}</h2>
-      <p>Count:{count}</p>
-      <button onClick={handleIncrease}>increase</button>
-      <button onClick={handleReset}>Reset</button>
+
+
+
+
+      
+      <ul>
+        {filteredItems.map((item, index) => (
+          <li key={index}>{item}</li>
+
+
+      
+        ))}
+      </ul>
     </div>
-  )
+  );
 }
 
-export default App
+
+
+
+function Search(props) {
+
+
+
+  
+  return (
+    <div>
+      <label htmlFor="search">Search: </label>
+      <input
+        id="search"
+        type="text"
+        value={props.searchTerm}         // Controlled input
+        onChange={props.onSearch}        // Calls the parent's handler
+      />
+    </div>
+  );
+}
